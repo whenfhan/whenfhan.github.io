@@ -319,10 +319,77 @@
       to   { transform: rotate(360deg); }
     }
 
+    /* ========== 特别纪念日 ========== */
+    .event-card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+      animation: fadeInUp 1s ease both 0.8s;
+    }
+    .event-featured {
+      text-align: center;
+      padding: 16px 0 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 20px;
+    }
+    .event-featured .ef-icon { font-size: 2rem; margin-bottom: 6px; }
+    .event-featured .ef-countdown {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: rgba(255,255,255,0.65);
+    }
+    .event-featured .ef-days {
+      display: block;
+      font-size: clamp(2.6rem, 9vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 0%, #ffb3c6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-variant-numeric: tabular-nums;
+    }
+    .event-featured .ef-label {
+      font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+      color: rgba(255,255,255,0.6);
+      margin-top: 10px;
+    }
+    .event-list { display: flex; flex-direction: column; gap: 8px; }
+    .event-tab {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .event-tab:hover { background: rgba(255,255,255,0.09); }
+    .event-tab.active {
+      background: rgba(255, 107, 157, 0.15);
+      border-color: rgba(255, 107, 157, 0.35);
+    }
+    .event-tab .et-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .event-tab .et-label { flex: 1; font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+    .event-tab .et-date { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+    .event-tab .et-days { font-size: 0.8rem; white-space: nowrap; }
+    .event-tab.past  .et-days { color: #ff6b9d; }
+    .event-tab.future .et-days { color: #c084fc; }
+    .event-tab.today  .et-days { color: #ffd700; }
+    .event-tab.active .et-days { font-weight: 700; }
+
     /* ========== 响应式 ========== */
     @media (max-width: 480px) {
       .timer-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .timer-sep { display: none; }
+      .event-tab .et-date { display: none; }
     }
   </style>
 </head>
@@ -380,6 +447,13 @@
       <div class="milestone-list" id="milestone-list"></div>
     </div>
 
+    <!-- 特别纪念日 -->
+    <div class="event-card">
+      <div class="section-title" style="font-size:0.82rem;letter-spacing:0.2em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:18px;text-align:center;">✦ 特别纪念日 ✦</div>
+      <div class="event-featured" id="event-featured"></div>
+      <div class="event-list" id="event-list"></div>
+    </div>
+
     <!-- 格言 -->
     <div class="quote-card">
       <div class="quote-text" id="quote-text"></div>
@@ -399,7 +473,7 @@
        ⚙️  配置区域 — 请将下面的日期改为你们在一起的纪念日
        格式：'YYYY-MM-DD'  例如 '2021-05-20'
     ============================================================ */
-    var START_DATE = '2020-05-20';
+    var START_DATE = '2015-12-16';
 
     /* 爱情格言列表（可自行添加/修改） */
     var QUOTES = [
@@ -422,6 +496,16 @@
       { days: 730,  icon: '🥂', label: '两周年' },
       { days: 1000, icon: '👑', label: '1000 天' },
       { days: 1825, icon: '💍', label: '五周年' },
+    ];
+
+    /* 特别纪念日（可自行添加 / 修改 / 删除）
+       date  格式：'YYYY-MM-DD'
+       过去的日期 → 显示「已过 X 天」；未来的日期 → 显示「还有 X 天」
+    */
+    var SPECIAL_EVENTS = [
+      { date: '2015-12-16', icon: '💑', label: '我们在一起' },
+      { date: '2026-06-01', icon: '💌', label: '领证纪念日' },
+      { date: '2026-10-01', icon: '💒', label: '婚礼纪念日' },
     ];
 
     /* ============================================================
@@ -492,6 +576,72 @@
           bar.style.width = bar.dataset.pct + '%';
         });
       }, 300);
+    }
+
+    /* ============================================================
+       特别纪念日
+    ============================================================ */
+    var activeEventIdx = 0;
+
+    function eventDiffDays(dateStr) {
+      var eventDate = new Date(dateStr + 'T00:00:00');
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var diff = eventDate - today;
+      if (diff === 0) return 0;
+      return diff > 0 ? Math.ceil(diff / 86400000) : Math.floor(diff / 86400000);
+    }
+
+    function renderEvents() {
+      var featuredEl = document.getElementById('event-featured');
+      var listEl     = document.getElementById('event-list');
+      var ev         = SPECIAL_EVENTS[activeEventIdx];
+      var diff       = eventDiffDays(ev.date);
+      var abs        = Math.abs(diff);
+
+      /* ---- 精选倒计时 / 纪念天数 ---- */
+      var countdownHtml;
+      if (diff > 0) {
+        countdownHtml =
+          '<div class="ef-icon">' + ev.icon + '</div>' +
+          '<div class="ef-countdown">还有 <span class="ef-days">' + diff + '</span> 天</div>' +
+          '<div class="ef-label">' + ev.label + '</div>';
+      } else if (diff < 0) {
+        countdownHtml =
+          '<div class="ef-icon">' + ev.icon + '</div>' +
+          '<div class="ef-countdown">已经过去 <span class="ef-days">' + abs + '</span> 天</div>' +
+          '<div class="ef-label">' + ev.label + ' ❤️</div>';
+      } else {
+        countdownHtml =
+          '<div class="ef-icon">' + ev.icon + '</div>' +
+          '<div class="ef-countdown"><span class="ef-days" style="-webkit-text-fill-color:#ffd700;color:#ffd700;">今天</span></div>' +
+          '<div class="ef-label">🎉 ' + ev.label + ' — 就是今天！</div>';
+      }
+      featuredEl.innerHTML = countdownHtml;
+
+      /* ---- 事件列表 ---- */
+      listEl.innerHTML = '';
+      SPECIAL_EVENTS.forEach(function(item, idx) {
+        var d   = eventDiffDays(item.date);
+        var cls = idx === activeEventIdx ? ' active' : '';
+        cls += d > 0 ? ' future' : (d < 0 ? ' past' : ' today');
+        var daysText = d > 0
+          ? '还有 ' + d + ' 天'
+          : (d < 0 ? '已 ' + Math.abs(d) + ' 天' : '🎉 今天');
+
+        var el = document.createElement('div');
+        el.className = 'event-tab' + cls;
+        el.innerHTML =
+          '<span class="et-icon">'  + item.icon  + '</span>' +
+          '<span class="et-label">' + item.label + '</span>' +
+          '<span class="et-date">'  + item.date  + '</span>' +
+          '<span class="et-days">'  + daysText   + '</span>';
+        el.addEventListener('click', function() {
+          activeEventIdx = idx;
+          renderEvents();
+        });
+        listEl.appendChild(el);
+      });
     }
 
     /* ============================================================
@@ -679,6 +829,7 @@
     updateTimer();
     setInterval(updateTimer, 1000);
     renderMilestones();
+    renderEvents();
   </script>
 </body>
 </html>
