@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我们在一起的时光 💕</title>
+  <title>我们的时光</title>
   <style>
-    /* ========== 全局重置 ========== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ========== 背景 ========== */
     body {
       min-height: 100vh;
-      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-      background: linear-gradient(135deg, #1a0a2e 0%, #2d0a3e 30%, #4a0a2e 60%, #1a0a1e 100%);
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+      background: #030315;
       color: #fff;
       overflow-x: hidden;
     }
 
-    /* 星星粒子层 */
-    #stars-canvas {
+    #bg-canvas {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
@@ -26,339 +23,220 @@
       z-index: 0;
     }
 
-    /* 浮动爱心层 */
-    #hearts-canvas {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* ========== 主容器 ========== */
     .container {
       position: relative;
       z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px 60px;
-      gap: 32px;
+      padding: 48px 20px 100px;
+      gap: 28px;
     }
 
-    /* ========== 标题区 ========== */
+    /* ===== Title ===== */
     .title-section {
       text-align: center;
       animation: fadeInDown 1s ease both;
     }
     .title-section h1 {
-      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      font-size: clamp(1.8rem, 5vw, 3rem);
       font-weight: 700;
-      background: linear-gradient(90deg, #ffb3c6, #ff6b9d, #c084fc, #ffb3c6);
-      background-size: 200%;
+      background: linear-gradient(120deg, #00d4ff, #8b5cf6, #ffd700, #00d4ff);
+      background-size: 300%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: shimmer 4s linear infinite;
-      letter-spacing: 0.05em;
+      animation: shimmer 6s linear infinite;
+      letter-spacing: 0.08em;
     }
     .title-section .subtitle {
       margin-top: 8px;
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      color: rgba(255,255,255,0.55);
-      letter-spacing: 0.15em;
+      font-size: clamp(0.8rem, 2vw, 0.95rem);
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.22em;
     }
 
-    /* ========== 心形动画 ========== */
-    .heart-wrap {
+    /* ===== Crystal Logo ===== */
+    .logo-wrap {
       animation: fadeIn 1.2s ease both 0.3s;
-    }
-    .heart {
-      width: 120px;
-      height: 108px;
       position: relative;
-      animation: heartbeat 1.4s ease-in-out infinite;
-      filter: drop-shadow(0 0 20px rgba(255, 100, 150, 0.7))
-              drop-shadow(0 0 60px rgba(255, 100, 150, 0.3));
+      width: 110px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .heart::before,
-    .heart::after {
+    .logo-wrap::before {
       content: '';
       position: absolute;
-      width: 60px;
-      height: 96px;
-      background: linear-gradient(135deg, #ff6b9d, #ff4081, #e91e63);
-      border-radius: 50px 50px 0 0;
+      inset: -16px;
+      background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse-glow 3s ease-in-out infinite;
     }
-    .heart::before {
-      left: 60px;
-      transform: rotate(-45deg);
-      transform-origin: 0 100%;
-    }
-    .heart::after {
-      left: 0;
-      transform: rotate(45deg);
-      transform-origin: 100% 100%;
+    .crystal {
+      width: 70px;
+      height: 70px;
+      animation: crystal-spin 10s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(0,212,255,0.9))
+              drop-shadow(0 0 28px rgba(139,92,246,0.5));
     }
 
-    /* ========== 计时器卡片 ========== */
-    .timer-card {
+    /* ===== Cards ===== */
+    .card {
       width: 100%;
-      max-width: 680px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-      animation: fadeInUp 1s ease both 0.5s;
+      max-width: 700px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.5),
+                  inset 0 1px 0 rgba(255,255,255,0.07);
+      transition: border-color 0.4s, box-shadow 0.4s;
     }
-    .timer-card .label {
-      font-size: 0.85rem;
-      letter-spacing: 0.2em;
-      color: rgba(255,255,255,0.5);
+    .card:hover {
+      border-color: rgba(0,212,255,0.18);
+      box-shadow: 0 8px 48px rgba(0,0,0,0.5),
+                  0 0 50px rgba(0,212,255,0.06),
+                  inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+    .card.anim-1 { animation: fadeInUp 1s ease both 0.5s; }
+    .card.anim-2 { animation: fadeInUp 1s ease both 0.7s; }
+    .card.anim-3 { animation: fadeInUp 1s ease both 0.8s; }
+    .card.anim-4 { animation: fadeInUp 1s ease both 0.9s; }
+
+    .section-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      color: rgba(255,255,255,0.3);
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    /* ===== Timer ===== */
+    .timer-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      text-align: center;
     }
     .timer-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
     }
-    .timer-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .timer-item { display: flex; flex-direction: column; align-items: center; }
     .timer-item .num {
-      font-size: clamp(2rem, 7vw, 3.4rem);
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
       font-weight: 800;
       line-height: 1;
-      background: linear-gradient(180deg, #ffffff 0%, #ffb3c6 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #00d4ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       font-variant-numeric: tabular-nums;
       min-width: 2ch;
+      filter: drop-shadow(0 0 6px rgba(0,212,255,0.4));
+      transition: transform 0.15s ease;
     }
+    .timer-item .num.flip { transform: translateY(-4px) scale(1.06); }
     .timer-item .unit {
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.45);
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.3);
       margin-top: 6px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
     }
     .timer-sep {
       font-size: clamp(1.5rem, 4vw, 2.4rem);
-      font-weight: 300;
-      color: rgba(255,255,255,0.3);
+      font-weight: 200;
+      color: rgba(0,212,255,0.25);
       align-self: flex-start;
-      padding-top: 2px;
+      padding-top: 4px;
       line-height: 1;
     }
-    .timer-card .total-days {
-      margin-top: 20px;
-      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
-      color: rgba(255,255,255,0.65);
-    }
-    .timer-card .total-days span {
-      color: #ff6b9d;
-      font-weight: 700;
-      font-size: 1.15em;
-    }
-
-    /* ========== 里程碑卡片 ========== */
-    .milestone-card {
-      width: 100%;
-      max-width: 680px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-      animation: fadeInUp 1s ease both 0.7s;
-    }
-    .milestone-card .section-title {
-      font-size: 0.82rem;
-      letter-spacing: 0.2em;
-      color: rgba(255,255,255,0.5);
-      text-transform: uppercase;
-      margin-bottom: 18px;
+    .total-days {
+      margin-top: 24px;
+      font-size: clamp(0.85rem, 2.2vw, 1rem);
+      color: rgba(255,255,255,0.45);
       text-align: center;
     }
-    .milestone-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .milestone-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .milestone-item .m-icon {
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .milestone-item .m-bar-wrap {
+    .total-days span { color: #00d4ff; font-weight: 700; font-size: 1.12em; }
+
+    /* ===== Milestones ===== */
+    .milestone-list { display: flex; flex-direction: column; gap: 14px; }
+    .milestone-item { display: flex; align-items: center; gap: 14px; }
+    .m-icon { font-size: 1rem; flex-shrink: 0; width: 20px; text-align: center; }
+    .m-bar-wrap {
       flex: 1;
-      height: 6px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 3px;
+      height: 4px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
       overflow: hidden;
     }
-    .milestone-item .m-bar {
+    .m-bar {
       height: 100%;
-      background: linear-gradient(90deg, #ff6b9d, #c084fc);
-      border-radius: 3px;
-      transition: width 1.5s cubic-bezier(.17,.67,.35,.99);
+      background: linear-gradient(90deg, #00d4ff, #8b5cf6);
+      border-radius: 2px;
+      transition: width 1.6s cubic-bezier(.17,.67,.35,.99);
+      box-shadow: 0 0 8px rgba(0,212,255,0.5);
     }
-    .milestone-item .m-text {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.6);
-      white-space: nowrap;
-      min-width: 90px;
-      text-align: right;
-    }
-    .milestone-item .m-text.done {
-      color: #ff6b9d;
-    }
+    .m-text { font-size: 0.76rem; color: rgba(255,255,255,0.38); white-space: nowrap; min-width: 90px; text-align: right; }
+    .m-text.done { color: #00d4ff; }
 
-    /* ========== 爱情格言 ========== */
-    .quote-card {
-      width: 100%;
-      max-width: 680px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 28px 36px;
-      text-align: center;
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-      animation: fadeInUp 1s ease both 0.9s;
-      min-height: 110px;
+    /* ===== Events ===== */
+    .event-header {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
     }
-    .quote-text {
-      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
-      color: rgba(255,255,255,0.85);
-      line-height: 1.8;
-      font-style: italic;
-      transition: opacity 0.6s ease;
-    }
-    .quote-text.fading { opacity: 0; }
-    .quote-dots {
-      display: flex;
-      gap: 6px;
-      margin-top: 16px;
-    }
-    .quote-dot {
-      width: 6px; height: 6px;
+    .event-header .section-title { margin-bottom: 0; }
+    .btn-add-event {
+      width: 30px; height: 30px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(0,212,255,0.4);
+      background: rgba(0,212,255,0.06);
+      color: #00d4ff;
+      font-size: 1.3rem;
+      line-height: 1;
       cursor: pointer;
-      transition: background 0.3s;
-    }
-    .quote-dot.active { background: #ff6b9d; }
-
-    /* ========== 音乐播放器 ========== */
-    .music-btn {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      z-index: 100;
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      background: linear-gradient(135deg, #ff6b9d, #c084fc);
-      box-shadow: 0 4px 20px rgba(255, 107, 157, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-      animation: spin 8s linear infinite paused;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .music-btn.playing { animation-play-state: running; }
-    .music-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(255, 107, 157, 0.7); }
-
-    /* ========== 键帧动画 ========== */
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      14% { transform: scale(1.15); }
-      28% { transform: scale(1); }
-      42% { transform: scale(1.1); }
-      70% { transform: scale(1); }
-    }
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.8); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
-    /* ========== 特别纪念日 ========== */
-    .event-card {
-      width: 100%;
-      max-width: 680px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-      animation: fadeInUp 1s ease both 0.8s;
+    .btn-add-event:hover {
+      background: rgba(0,212,255,0.18);
+      border-color: rgba(0,212,255,0.7);
+      transform: scale(1.12);
+      box-shadow: 0 0 12px rgba(0,212,255,0.3);
     }
     .event-featured {
       text-align: center;
-      padding: 16px 0 24px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 18px 0 26px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
       margin-bottom: 20px;
     }
-    .event-featured .ef-icon { font-size: 2rem; margin-bottom: 6px; }
-    .event-featured .ef-countdown {
-      font-size: clamp(1rem, 3vw, 1.3rem);
-      color: rgba(255,255,255,0.65);
-    }
-    .event-featured .ef-days {
+    .ef-icon { font-size: 2rem; margin-bottom: 8px; }
+    .ef-countdown { font-size: clamp(0.9rem, 2.8vw, 1.15rem); color: rgba(255,255,255,0.5); }
+    .ef-days {
       display: block;
-      font-size: clamp(2.6rem, 9vw, 4.2rem);
+      font-size: clamp(3rem, 10vw, 5rem);
       font-weight: 800;
       line-height: 1.1;
-      background: linear-gradient(180deg, #ffffff 0%, #ffb3c6 100%);
+      background: linear-gradient(180deg, #ffffff 20%, #00d4ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      font-variant-numeric: tabular-nums;
+      filter: drop-shadow(0 0 14px rgba(0,212,255,0.45));
     }
-    .event-featured .ef-label {
-      font-size: clamp(0.9rem, 2.5vw, 1.05rem);
-      color: rgba(255,255,255,0.6);
-      margin-top: 10px;
-    }
+    .ef-label { font-size: clamp(0.85rem, 2.2vw, 1rem); color: rgba(255,255,255,0.45); margin-top: 10px; }
     .event-list { display: flex; flex-direction: column; gap: 8px; }
     .event-tab {
       display: flex;
@@ -367,115 +245,347 @@
       padding: 12px 16px;
       border-radius: 14px;
       cursor: pointer;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
       transition: background 0.2s, border-color 0.2s;
+      position: relative;
     }
-    .event-tab:hover { background: rgba(255,255,255,0.09); }
-    .event-tab.active {
-      background: rgba(255, 107, 157, 0.15);
-      border-color: rgba(255, 107, 157, 0.35);
+    .event-tab:hover { background: rgba(255,255,255,0.07); }
+    .event-tab.active { background: rgba(0,212,255,0.07); border-color: rgba(0,212,255,0.22); }
+    .et-icon { font-size: 1rem; flex-shrink: 0; }
+    .et-label { flex: 1; font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+    .et-date { font-size: 0.7rem; color: rgba(255,255,255,0.28); }
+    .et-days { font-size: 0.78rem; white-space: nowrap; }
+    .et-delete {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,80,80,0.3);
+      background: transparent;
+      color: rgba(255,80,80,0.5);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
     }
-    .event-tab .et-icon { font-size: 1.1rem; flex-shrink: 0; }
-    .event-tab .et-label { flex: 1; font-size: 0.9rem; color: rgba(255,255,255,0.85); }
-    .event-tab .et-date { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
-    .event-tab .et-days { font-size: 0.8rem; white-space: nowrap; }
-    .event-tab.past  .et-days { color: #ff6b9d; }
-    .event-tab.future .et-days { color: #c084fc; }
+    .event-tab:hover .et-delete { opacity: 1; }
+    .et-delete:hover { background: rgba(255,80,80,0.15); border-color: rgba(255,80,80,0.6); color: rgba(255,80,80,1); }
+    .event-tab.past   .et-days { color: #00d4ff; }
+    .event-tab.future .et-days { color: #a78bfa; }
     .event-tab.today  .et-days { color: #ffd700; }
     .event-tab.active .et-days { font-weight: 700; }
 
-    /* ========== 响应式 ========== */
+    /* ===== Quote ===== */
+    .quote-text {
+      font-size: clamp(0.9rem, 2.2vw, 1.08rem);
+      color: rgba(255,255,255,0.72);
+      line-height: 1.9;
+      font-style: italic;
+      text-align: center;
+      transition: opacity 0.6s ease;
+    }
+    .quote-text.fading { opacity: 0; }
+    .quote-dots { display: flex; gap: 6px; margin-top: 18px; justify-content: center; }
+    .quote-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .quote-dot.active { background: #00d4ff; transform: scale(1.4); box-shadow: 0 0 6px rgba(0,212,255,0.7); }
+
+    /* ===== Modal ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: rgba(10,8,35,0.96);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 24px;
+      padding: 34px;
+      width: min(420px, calc(100vw - 40px));
+      box-shadow: 0 0 70px rgba(0,212,255,0.08), 0 24px 60px rgba(0,0,0,0.6);
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal h3 { font-size: 1.05rem; font-weight: 600; color: rgba(255,255,255,0.88); margin-bottom: 26px; letter-spacing: 0.06em; }
+    .modal-field { margin-bottom: 16px; }
+    .modal-field label { display: block; font-size: 0.7rem; letter-spacing: 0.14em; color: rgba(255,255,255,0.35); margin-bottom: 8px; text-transform: uppercase; }
+    .modal-field input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .modal-field input:focus { border-color: rgba(0,212,255,0.5); box-shadow: 0 0 0 3px rgba(0,212,255,0.08); }
+    .modal-field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); }
+    .modal-actions { display: flex; gap: 10px; margin-top: 26px; }
+    .btn-cancel {
+      flex: 1; padding: 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent; color: rgba(255,255,255,0.45); font-size: 0.9rem; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-cancel:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); }
+    .btn-save {
+      flex: 2; padding: 12px; border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #00d4ff, #8b5cf6);
+      color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      transition: opacity 0.2s, box-shadow 0.2s;
+    }
+    .btn-save:hover { opacity: 0.88; box-shadow: 0 4px 20px rgba(0,212,255,0.4); }
+
+    /* ===== FABs ===== */
+    .fab {
+      position: fixed;
+      right: 28px;
+      z-index: 100;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .fab:hover { transform: scale(1.1); background: rgba(255,255,255,0.12); }
+    #music-btn {
+      bottom: 28px;
+      border-color: rgba(0,212,255,0.25);
+      background: rgba(0,212,255,0.06);
+      animation: spin 12s linear infinite paused;
+    }
+    #music-btn.playing { animation-play-state: running; }
+    #music-btn:hover { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+    #settings-btn { bottom: 92px; }
+
+    /* ===== Keyframes ===== */
+    @keyframes shimmer {
+      0%   { background-position:   0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.75); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes crystal-spin {
+      0%   { transform: rotate(0deg)   scale(1);    }
+      25%  { transform: rotate(90deg)  scale(1.06); }
+      50%  { transform: rotate(180deg) scale(1);    }
+      75%  { transform: rotate(270deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1);    }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.4; transform: scale(1);    }
+      50%       { opacity: 0.9; transform: scale(1.18); }
+    }
+
     @media (max-width: 480px) {
-      .timer-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      .timer-sep { display: none; }
-      .event-tab .et-date { display: none; }
+      .timer-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .timer-sep  { display: none; }
+      .et-date    { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 星空粒子 -->
-  <canvas id="stars-canvas"></canvas>
-  <!-- 浮动爱心 -->
-  <canvas id="hearts-canvas"></canvas>
+  <canvas id="bg-canvas"></canvas>
 
-  <!-- 主内容 -->
   <div class="container">
 
-    <!-- 标题 -->
     <div class="title-section">
-      <h1>我们在一起的时光 💕</h1>
+      <h1>我们的时光</h1>
       <div class="subtitle">每一秒，都是珍贵的回忆</div>
     </div>
 
-    <!-- 心形 -->
-    <div class="heart-wrap">
-      <div class="heart"></div>
+    <!-- Crystal Logo (replaces heart) -->
+    <div class="logo-wrap">
+      <div class="crystal">
+        <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="35,4 62,18 62,52 35,66 8,52 8,18"
+                   fill="none" stroke="url(#cg1)" stroke-width="1.2"/>
+          <polygon points="35,14 54,24 54,46 35,56 16,46 16,24"
+                   fill="none" stroke="url(#cg2)" stroke-width="0.7" opacity="0.5"/>
+          <line x1="35" y1="4"  x2="35" y2="66" stroke="rgba(0,212,255,0.18)" stroke-width="0.6"/>
+          <line x1="8"  y1="18" x2="62" y2="52" stroke="rgba(0,212,255,0.18)" stroke-width="0.6"/>
+          <line x1="62" y1="18" x2="8"  y2="52" stroke="rgba(0,212,255,0.18)" stroke-width="0.6"/>
+          <polygon points="35,4 62,18 35,35"  fill="url(#cf1)" opacity="0.45"/>
+          <polygon points="62,18 62,52 35,35" fill="url(#cf2)" opacity="0.3"/>
+          <polygon points="8,18 35,4 35,35"   fill="url(#cf3)" opacity="0.4"/>
+          <polygon points="8,18 35,35 8,52"   fill="url(#cf4)" opacity="0.25"/>
+          <polygon points="35,66 62,52 35,35" fill="url(#cf5)" opacity="0.4"/>
+          <polygon points="8,52 35,35 35,66"  fill="url(#cf6)" opacity="0.3"/>
+          <circle cx="35" cy="35" r="4" fill="#00d4ff" opacity="0.85"/>
+          <circle cx="35" cy="35" r="8" fill="url(#cg3)" opacity="0.4"/>
+          <defs>
+            <linearGradient id="cg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#00d4ff"/>
+              <stop offset="50%"  stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#00d4ff"/>
+            </linearGradient>
+            <linearGradient id="cg2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#00d4ff"/>
+            </linearGradient>
+            <radialGradient id="cg3" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <linearGradient id="cf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+            <linearGradient id="cf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#00d4ff"/></linearGradient>
+            <linearGradient id="cf3" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+            <linearGradient id="cf4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#00d4ff"/></linearGradient>
+            <linearGradient id="cf5" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient>
+            <linearGradient id="cf6" x1="1" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#00d4ff"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
     </div>
 
-    <!-- 计时器 -->
-    <div class="timer-card">
-      <div class="label">✦ 我们已经在一起 ✦</div>
+    <!-- Timer -->
+    <div class="card anim-1">
+      <div class="timer-label">✦ 我们已经在一起 ✦</div>
       <div class="timer-grid">
         <div class="timer-item">
           <div class="num" id="t-days">000</div>
-          <div class="unit">天</div>
+          <div class="unit">DAYS</div>
         </div>
         <div class="timer-item timer-sep">:</div>
         <div class="timer-item">
           <div class="num" id="t-hours">00</div>
-          <div class="unit">时</div>
+          <div class="unit">HRS</div>
         </div>
         <div class="timer-item timer-sep">:</div>
         <div class="timer-item">
           <div class="num" id="t-mins">00</div>
-          <div class="unit">分</div>
+          <div class="unit">MIN</div>
         </div>
         <div class="timer-item timer-sep">:</div>
         <div class="timer-item">
           <div class="num" id="t-secs">00</div>
-          <div class="unit">秒</div>
+          <div class="unit">SEC</div>
         </div>
       </div>
-      <div class="total-days" id="total-desc">共 <span id="t-total">0</span> 天，感谢你一直陪着我 ❤️</div>
+      <div class="total-days">共 <span id="t-total">0</span> 天，感谢你一直陪着我</div>
     </div>
 
-    <!-- 里程碑 -->
-    <div class="milestone-card">
+    <!-- Milestones -->
+    <div class="card anim-2">
       <div class="section-title">✦ 我们的里程碑 ✦</div>
       <div class="milestone-list" id="milestone-list"></div>
     </div>
 
-    <!-- 特别纪念日 -->
-    <div class="event-card">
-      <div class="section-title" style="font-size:0.82rem;letter-spacing:0.2em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:18px;text-align:center;">✦ 特别纪念日 ✦</div>
+    <!-- Events -->
+    <div class="card anim-3">
+      <div class="event-header">
+        <div class="section-title">✦ 特别纪念日 ✦</div>
+        <button class="btn-add-event" id="btn-add-event" title="添加纪念日">+</button>
+      </div>
       <div class="event-featured" id="event-featured"></div>
-      <div class="event-list" id="event-list"></div>
+      <div class="event-list"     id="event-list"></div>
     </div>
 
-    <!-- 格言 -->
-    <div class="quote-card">
+    <!-- Quote -->
+    <div class="card anim-4" style="text-align:center;">
       <div class="quote-text" id="quote-text"></div>
       <div class="quote-dots" id="quote-dots"></div>
     </div>
 
   </div>
 
-  <!-- 音乐播放器 -->
-  <button class="music-btn" id="music-btn" title="播放/暂停音乐">🎵</button>
+  <button class="fab" id="music-btn" title="播放/暂停音乐">&#9834;</button>
+  <button class="fab" id="settings-btn" title="设置">&#9881;</button>
   <audio id="bgm" loop preload="none">
     <source src="music/love.mp3" type="audio/mpeg" />
   </audio>
 
+  <!-- Add Event Modal -->
+  <div class="modal-overlay" id="event-modal">
+    <div class="modal">
+      <h3>✦ 添加纪念日</h3>
+      <div class="modal-field">
+        <label>图标（Emoji）</label>
+        <input type="text" id="ev-icon" placeholder="🌟" maxlength="4"/>
+      </div>
+      <div class="modal-field">
+        <label>名称</label>
+        <input type="text" id="ev-label" placeholder="例：第一次旅行"/>
+      </div>
+      <div class="modal-field">
+        <label>日期</label>
+        <input type="date" id="ev-date"/>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-cancel">取消</button>
+        <button class="btn-save"   id="modal-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal">
+      <h3>&#9881; 设置</h3>
+      <div class="modal-field">
+        <label>在一起纪念日</label>
+        <input type="date" id="setting-start-date"/>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="settings-cancel">取消</button>
+        <button class="btn-save"   id="settings-save">保存</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ============================================================
-       ⚙️  配置区域 — 请将下面的日期改为你们在一起的纪念日
-       格式：'YYYY-MM-DD'  例如 '2021-05-20'
+       配置 — 从 localStorage 读取，首次使用代码中的默认值
     ============================================================ */
-    var START_DATE = '2015-12-16';
+    var DEFAULT_START_DATE = '2015-12-16';
+    var START_DATE = localStorage.getItem('start_date') || DEFAULT_START_DATE;
 
-    /* 爱情格言列表（可自行添加/修改） */
     var QUOTES = [
       '你是我此生最美的相遇，也是我最想守护的人。',
       '执子之手，与子偕老。无论风雨，我都在你身边。',
@@ -487,93 +597,103 @@
       '每一次心动，都是因为你。'
     ];
 
-    /* 里程碑（天数 → 描述） */
     var MILESTONES = [
-      { days: 100,  icon: '🌸', label: '100 天' },
-      { days: 200,  icon: '🌺', label: '200 天' },
-      { days: 365,  icon: '🎂', label: '一周年' },
-      { days: 500,  icon: '💎', label: '500 天' },
-      { days: 730,  icon: '🥂', label: '两周年' },
-      { days: 1000, icon: '👑', label: '1000 天' },
-      { days: 1825, icon: '💍', label: '五周年' },
+      { days: 100,  icon: '◎', label: '100 天'  },
+      { days: 200,  icon: '◈', label: '200 天'  },
+      { days: 365,  icon: '◆', label: '一周年'  },
+      { days: 500,  icon: '◆', label: '500 天'  },
+      { days: 730,  icon: '★', label: '两周年'  },
+      { days: 1000, icon: '★', label: '1000 天' },
+      { days: 1825, icon: '✦', label: '五周年'  }
     ];
 
-    /* 特别纪念日（可自行添加 / 修改 / 删除）
-       date  格式：'YYYY-MM-DD'
-       过去的日期 → 显示「已过 X 天」；未来的日期 → 显示「还有 X 天」
-    */
-    var SPECIAL_EVENTS = [
-      { date: '2015-12-16', icon: '💑', label: '我们在一起' },
-      { date: '2026-06-01', icon: '💌', label: '领证纪念日' },
-      { date: '2026-10-01', icon: '💒', label: '婚礼纪念日' },
+    var DEFAULT_EVENTS = [
+      { date: '2015-12-16', icon: '✦', label: '我们在一起'  },
+      { date: '2026-06-01', icon: '◈', label: '领证纪念日'  },
+      { date: '2026-10-01', icon: '◆', label: '婚礼纪念日'  }
     ];
+
+    function loadEvents() {
+      try {
+        var s = localStorage.getItem('special_events');
+        if (s) return JSON.parse(s);
+      } catch (e) {
+        console.warn('Failed to load events from localStorage:', e);
+      }
+      return DEFAULT_EVENTS.slice();
+    }
+    function saveEvents(arr) {
+      try {
+        localStorage.setItem('special_events', JSON.stringify(arr));
+      } catch (e) {
+        console.warn('Failed to save events to localStorage:', e);
+      }
+    }
+    var SPECIAL_EVENTS = loadEvents();
 
     /* ============================================================
        计时器
     ============================================================ */
-    /* 解析一次，避免每秒重复解析 */
     var START_DATE_OBJ = new Date(START_DATE + 'T00:00:00');
+
+    function refreshStartDate() {
+      START_DATE_OBJ = new Date(START_DATE + 'T00:00:00');
+    }
 
     function pad(n, len) {
       var s = String(n);
-      var l = len || 2;
-      while (s.length < l) s = '0' + s;
+      while (s.length < (len || 2)) s = '0' + s;
       return s;
     }
 
+    var prevSecs = -1;
     function updateTimer() {
-      var start = START_DATE_OBJ;
-      var now = new Date();
-      var diff = Math.max(0, now - start);
-
-      var totalSecs = Math.floor(diff / 1000);
-      var secs  = totalSecs % 60;
-      var totalMins = Math.floor(totalSecs / 60);
-      var mins  = totalMins % 60;
+      var diff = Math.max(0, Date.now() - START_DATE_OBJ.getTime());
+      var totalSecs  = Math.floor(diff / 1000);
+      var secs       = totalSecs % 60;
+      var totalMins  = Math.floor(totalSecs / 60);
+      var mins       = totalMins % 60;
       var totalHours = Math.floor(totalMins / 60);
-      var hours = totalHours % 24;
-      var days  = Math.floor(totalHours / 24);
+      var hours      = totalHours % 24;
+      var days       = Math.floor(totalHours / 24);
 
       document.getElementById('t-days').textContent  = pad(days, 3);
       document.getElementById('t-hours').textContent = pad(hours);
       document.getElementById('t-mins').textContent  = pad(mins);
-      document.getElementById('t-secs').textContent  = pad(secs);
+
+      var secsEl = document.getElementById('t-secs');
+      if (secs !== prevSecs) {
+        secsEl.textContent = pad(secs);
+        secsEl.classList.add('flip');
+        setTimeout(function () { secsEl.classList.remove('flip'); }, 150);
+        prevSecs = secs;
+      }
       document.getElementById('t-total').textContent = days;
     }
 
     /* ============================================================
-       里程碑渲染
+       里程碑
     ============================================================ */
     function renderMilestones() {
-      var start = START_DATE_OBJ;
-      var now = new Date();
-      var elapsedDays = Math.floor((now - start) / 86400000);
-
+      var elapsed = Math.floor((Date.now() - START_DATE_OBJ.getTime()) / 86400000);
       var list = document.getElementById('milestone-list');
       list.innerHTML = '';
-
-      MILESTONES.forEach(function(m) {
-        var done    = elapsedDays >= m.days;
-        var pct     = m.days > 0 ? Math.min(100, Math.round(elapsedDays / m.days * 100)) : 100;
-        var remain  = m.days - elapsedDays;
-
-        var item = document.createElement('div');
-        item.className = 'milestone-item';
-        item.innerHTML =
+      MILESTONES.forEach(function (m) {
+        var done   = elapsed >= m.days;
+        var pct    = Math.min(100, Math.round(elapsed / m.days * 100));
+        var remain = m.days - elapsed;
+        var el     = document.createElement('div');
+        el.className = 'milestone-item';
+        el.innerHTML =
           '<span class="m-icon">' + m.icon + '</span>' +
           '<div class="m-bar-wrap"><div class="m-bar" style="width:0%" data-pct="' + pct + '"></div></div>' +
           '<span class="m-text' + (done ? ' done' : '') + '">' +
-            (done
-              ? m.label + ' ✓'
-              : '还差 ' + remain + ' 天') +
-          '</span>';
-        list.appendChild(item);
+            (done ? m.label + ' ✓' : '还差 ' + remain + ' 天') + '</span>';
+        list.appendChild(el);
       });
-
-      /* 延迟触发进度条动画 */
-      setTimeout(function() {
-        document.querySelectorAll('.m-bar').forEach(function(bar) {
-          bar.style.width = bar.dataset.pct + '%';
+      setTimeout(function () {
+        document.querySelectorAll('.m-bar').forEach(function (b) {
+          b.style.width = b.dataset.pct + '%';
         });
       }, 300);
     }
@@ -583,66 +703,142 @@
     ============================================================ */
     var activeEventIdx = 0;
 
-    function eventDiffDays(dateStr) {
-      var eventDate = new Date(dateStr + 'T00:00:00');
-      var now = new Date();
+    function eventDiff(dateStr) {
+      var ev    = new Date(dateStr + 'T00:00:00');
+      var now   = new Date();
       var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      var diff = eventDate - today;
-      if (diff === 0) return 0;
-      return diff > 0 ? Math.ceil(diff / 86400000) : Math.floor(diff / 86400000);
+      var d     = ev - today;
+      if (d === 0) return 0;
+      return d > 0 ? Math.ceil(d / 86400000) : Math.floor(d / 86400000);
     }
 
     function renderEvents() {
       var featuredEl = document.getElementById('event-featured');
       var listEl     = document.getElementById('event-list');
-      var ev         = SPECIAL_EVENTS[activeEventIdx];
-      var diff       = eventDiffDays(ev.date);
-      var abs        = Math.abs(diff);
 
-      /* ---- 精选倒计时 / 纪念天数 ---- */
-      var countdownHtml;
-      if (diff > 0) {
-        countdownHtml =
-          '<div class="ef-icon">' + ev.icon + '</div>' +
-          '<div class="ef-countdown">还有 <span class="ef-days">' + diff + '</span> 天</div>' +
-          '<div class="ef-label">' + ev.label + '</div>';
-      } else if (diff < 0) {
-        countdownHtml =
-          '<div class="ef-icon">' + ev.icon + '</div>' +
-          '<div class="ef-countdown">已经过去 <span class="ef-days">' + abs + '</span> 天</div>' +
-          '<div class="ef-label">' + ev.label + ' ❤️</div>';
-      } else {
-        countdownHtml =
-          '<div class="ef-icon">' + ev.icon + '</div>' +
-          '<div class="ef-countdown"><span class="ef-days" style="-webkit-text-fill-color:#ffd700;color:#ffd700;">今天</span></div>' +
-          '<div class="ef-label">🎉 ' + ev.label + ' — 就是今天！</div>';
+      if (!SPECIAL_EVENTS.length) {
+        featuredEl.innerHTML = '<div style="color:rgba(255,255,255,0.25);padding:24px 0;font-size:0.9rem;">暂无纪念日，点击 + 添加</div>';
+        listEl.innerHTML = '';
+        return;
       }
-      featuredEl.innerHTML = countdownHtml;
 
-      /* ---- 事件列表 ---- */
+      if (activeEventIdx >= SPECIAL_EVENTS.length) activeEventIdx = 0;
+      var ev   = SPECIAL_EVENTS[activeEventIdx];
+      var diff = eventDiff(ev.date);
+      var abs  = Math.abs(diff);
+
+      var html;
+      if (diff > 0) {
+        html = '<div class="ef-icon">' + ev.icon + '</div>' +
+               '<div class="ef-countdown">还有 <span class="ef-days">' + diff + '</span> 天</div>' +
+               '<div class="ef-label">' + ev.label + '</div>';
+      } else if (diff < 0) {
+        html = '<div class="ef-icon">' + ev.icon + '</div>' +
+               '<div class="ef-countdown">已经过去 <span class="ef-days">' + abs + '</span> 天</div>' +
+               '<div class="ef-label">' + ev.label + '</div>';
+      } else {
+        html = '<div class="ef-icon">' + ev.icon + '</div>' +
+               '<div class="ef-countdown"><span class="ef-days" style="-webkit-text-fill-color:#ffd700;color:#ffd700;filter:drop-shadow(0 0 10px #ffd700);">今天</span></div>' +
+               '<div class="ef-label">🎉 ' + ev.label + ' — 就是今天！</div>';
+      }
+      featuredEl.innerHTML = html;
+
       listEl.innerHTML = '';
-      SPECIAL_EVENTS.forEach(function(item, idx) {
-        var d   = eventDiffDays(item.date);
-        var cls = idx === activeEventIdx ? ' active' : '';
+      SPECIAL_EVENTS.forEach(function (item, idx) {
+        var d   = eventDiff(item.date);
+        var cls = (idx === activeEventIdx ? ' active' : '');
         cls += d > 0 ? ' future' : (d < 0 ? ' past' : ' today');
-        var daysText = d > 0
+        var dText = d > 0
           ? '还有 ' + d + ' 天'
           : (d < 0 ? '已 ' + Math.abs(d) + ' 天' : '🎉 今天');
 
-        var el = document.createElement('div');
-        el.className = 'event-tab' + cls;
-        el.innerHTML =
+        var row = document.createElement('div');
+        row.className = 'event-tab' + cls;
+        row.innerHTML =
           '<span class="et-icon">'  + item.icon  + '</span>' +
           '<span class="et-label">' + item.label + '</span>' +
           '<span class="et-date">'  + item.date  + '</span>' +
-          '<span class="et-days">'  + daysText   + '</span>';
-        el.addEventListener('click', function() {
+          '<span class="et-days">'  + dText      + '</span>' +
+          '<button class="et-delete" title="删除此纪念日">×</button>';
+
+        row.addEventListener('click', function (e) {
+          if (e.target.classList.contains('et-delete')) return;
           activeEventIdx = idx;
           renderEvents();
         });
-        listEl.appendChild(el);
+        (function (capturedIdx, capturedLabel) {
+          row.querySelector('.et-delete').addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (confirm('确定删除「' + capturedLabel + '」？')) {
+              SPECIAL_EVENTS.splice(capturedIdx, 1);
+              saveEvents(SPECIAL_EVENTS);
+              if (activeEventIdx >= SPECIAL_EVENTS.length) activeEventIdx = Math.max(0, SPECIAL_EVENTS.length - 1);
+              renderEvents();
+            }
+          });
+        })(idx, item.label);
+        listEl.appendChild(row);
       });
     }
+
+    /* ============================================================
+       添加纪念日 Modal
+    ============================================================ */
+    var eventModal = document.getElementById('event-modal');
+
+    document.getElementById('btn-add-event').addEventListener('click', function () {
+      document.getElementById('ev-icon').value  = '';
+      document.getElementById('ev-label').value = '';
+      document.getElementById('ev-date').value  = '';
+      eventModal.classList.add('open');
+    });
+    document.getElementById('modal-cancel').addEventListener('click', function () {
+      eventModal.classList.remove('open');
+    });
+    eventModal.addEventListener('click', function (e) {
+      if (e.target === eventModal) eventModal.classList.remove('open');
+    });
+    document.getElementById('modal-save').addEventListener('click', function () {
+      var icon  = document.getElementById('ev-icon').value.trim()  || '✦';
+      var label = document.getElementById('ev-label').value.trim();
+      var date  = document.getElementById('ev-date').value;
+      if (!label) { alert('请输入纪念日名称'); return; }
+      if (!date)  { alert('请选择日期');       return; }
+      SPECIAL_EVENTS.push({ date: date, icon: icon, label: label });
+      SPECIAL_EVENTS.sort(function (a, b) {
+        return new Date(a.date).getTime() - new Date(b.date).getTime();
+      });
+      saveEvents(SPECIAL_EVENTS);
+      activeEventIdx = 0;
+      renderEvents();
+      eventModal.classList.remove('open');
+    });
+
+    /* ============================================================
+       设置 Modal
+    ============================================================ */
+    var settingsModal = document.getElementById('settings-modal');
+
+    document.getElementById('settings-btn').addEventListener('click', function () {
+      document.getElementById('setting-start-date').value = START_DATE;
+      settingsModal.classList.add('open');
+    });
+    document.getElementById('settings-cancel').addEventListener('click', function () {
+      settingsModal.classList.remove('open');
+    });
+    settingsModal.addEventListener('click', function (e) {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+    document.getElementById('settings-save').addEventListener('click', function () {
+      var d = document.getElementById('setting-start-date').value;
+      if (!d) { alert('请选择日期'); return; }
+      START_DATE = d;
+      localStorage.setItem('start_date', d);
+      refreshStartDate();
+      renderMilestones();
+      renderEvents();
+      settingsModal.classList.remove('open');
+    });
 
     /* ============================================================
        格言轮播
@@ -651,180 +847,201 @@
     var quoteEl  = document.getElementById('quote-text');
     var dotsEl   = document.getElementById('quote-dots');
 
-    function buildDots() {
-      QUOTES.forEach(function(_, i) {
-        var dot = document.createElement('div');
-        dot.className = 'quote-dot' + (i === 0 ? ' active' : '');
-        dot.addEventListener('click', function() { goQuote(i); });
-        dotsEl.appendChild(dot);
-      });
-    }
-
-    function updateDots(idx) {
-      document.querySelectorAll('.quote-dot').forEach(function(d, i) {
-        d.classList.toggle('active', i === idx);
-      });
-    }
+    QUOTES.forEach(function (_, i) {
+      var dot = document.createElement('div');
+      dot.className = 'quote-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', function () { goQuote(i); });
+      dotsEl.appendChild(dot);
+    });
 
     function goQuote(idx) {
       quoteEl.classList.add('fading');
-      setTimeout(function() {
+      setTimeout(function () {
         quoteIdx = idx;
         quoteEl.textContent = '「 ' + QUOTES[quoteIdx] + ' 」';
-        updateDots(quoteIdx);
+        document.querySelectorAll('.quote-dot').forEach(function (d, i) {
+          d.classList.toggle('active', i === quoteIdx);
+        });
         quoteEl.classList.remove('fading');
       }, 600);
     }
-
-    function nextQuote() {
-      goQuote((quoteIdx + 1) % QUOTES.length);
-    }
-
-    buildDots();
     goQuote(0);
-    setInterval(nextQuote, 6000);
+    setInterval(function () { goQuote((quoteIdx + 1) % QUOTES.length); }, 6000);
 
     /* ============================================================
        音乐播放器
     ============================================================ */
-    var bgm  = document.getElementById('bgm');
-    var btn  = document.getElementById('music-btn');
-    var isPlaying = false;
-
-    btn.addEventListener('click', function() {
-      if (isPlaying) {
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('music-btn');
+    var playing  = false;
+    musicBtn.addEventListener('click', function () {
+      if (playing) {
         bgm.pause();
-        btn.textContent = '🎵';
-        btn.classList.remove('playing');
+        musicBtn.textContent = '♪';
+        musicBtn.classList.remove('playing');
       } else {
-        bgm.play().catch(function(err) { console.log('Audio playback failed:', err); });
-        btn.textContent = '🎶';
-        btn.classList.add('playing');
+        bgm.play().catch(function (e) { console.log('Audio playback failed:', e); });
+        musicBtn.textContent = '♫';
+        musicBtn.classList.add('playing');
       }
-      isPlaying = !isPlaying;
+      playing = !playing;
     });
 
     /* ============================================================
-       星空粒子
+       Canvas — 星空 + 流星 + 极光 + 浮动光粒
     ============================================================ */
-    (function() {
-      var c = document.getElementById('stars-canvas');
+    (function () {
+      var c   = document.getElementById('bg-canvas');
       var ctx = c.getContext('2d');
-      var stars = [];
       var W, H;
+      var stars = [], meteors = [], orbs = [];
+      var frame = 0;
+
+      var STAR_COLORS = [
+        [255, 255, 255],
+        [0,   212, 255],
+        [167, 139, 250],
+        [255, 255, 200]
+      ];
 
       function resize() {
         W = c.width  = window.innerWidth;
         H = c.height = window.innerHeight;
+        initStars();
       }
 
       function initStars() {
         stars = [];
-        for (var i = 0; i < 180; i++) {
+        for (var i = 0; i < 240; i++) {
+          var col = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
           stars.push({
             x: Math.random() * W,
             y: Math.random() * H,
-            r: Math.random() * 1.5 + 0.3,
+            r: Math.random() * 1.4 + 0.2,
             a: Math.random(),
-            speed: Math.random() * 0.008 + 0.002,
-            dir: Math.random() > 0.5 ? 1 : -1
+            spd: Math.random() * 0.006 + 0.002,
+            dir: Math.random() > 0.5 ? 1 : -1,
+            r0: col[0], g0: col[1], b0: col[2]
           });
         }
       }
 
-      function drawStars() {
-        ctx.clearRect(0, 0, W, H);
-        stars.forEach(function(s) {
-          s.a += s.speed * s.dir;
-          if (s.a >= 1 || s.a <= 0.1) s.dir = -s.dir;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255,255,255,' + s.a + ')';
-          ctx.fill();
+      function spawnMeteor() {
+        meteors.push({
+          x:    Math.random() * W * 0.8,
+          y:    Math.random() * H * 0.4,
+          len:  Math.random() * 100 + 60,
+          spd:  Math.random() * 6 + 5,
+          ang:  Math.PI / 4 + (Math.random() - 0.5) * 0.25,
+          life: 1.0
         });
-        requestAnimationFrame(drawStars);
       }
 
-      window.addEventListener('resize', function() { resize(); initStars(); });
-      resize();
-      initStars();
-      drawStars();
-    })();
-
-    /* ============================================================
-       浮动爱心粒子
-    ============================================================ */
-    (function() {
-      var c = document.getElementById('hearts-canvas');
-      var ctx = c.getContext('2d');
-      var particles = [];
-      var W, H;
-
-      function resize() {
-        W = c.width  = window.innerWidth;
-        H = c.height = window.innerHeight;
-      }
-
-      function randomColor() {
-        var colors = ['rgba(255,107,157,', 'rgba(255,180,200,', 'rgba(192,132,252,', 'rgba(255,200,220,'];
-        return colors[Math.floor(Math.random() * colors.length)];
-      }
-
-      function spawnHeart() {
-        particles.push({
+      function spawnOrb() {
+        var cyan = Math.random() > 0.5;
+        orbs.push({
           x: Math.random() * W,
-          y: H + 20,
-          size: Math.random() * 14 + 6,
-          speed: Math.random() * 1.2 + 0.5,
-          drift: (Math.random() - 0.5) * 0.8,
-          alpha: Math.random() * 0.5 + 0.2,
-          color: randomColor()
+          y: H + 10,
+          r:     Math.random() * 2.5 + 1,
+          spd:   Math.random() * 0.5 + 0.2,
+          drift: (Math.random() - 0.5) * 0.35,
+          alpha: Math.random() * 0.25 + 0.08,
+          r0: cyan ? 0   : 139,
+          g0: cyan ? 212 : 92,
+          b0: cyan ? 255 : 246
         });
-      }
-
-      function drawHeartShape(ctx, x, y, size) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(size / 20, size / 20);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(0, -6, -10, -10, -10, -4);
-        ctx.bezierCurveTo(-10, 4, 0, 9, 0, 9);
-        ctx.bezierCurveTo(0, 9, 10, 4, 10, -4);
-        ctx.bezierCurveTo(10, -10, 0, -6, 0, 0);
-        ctx.closePath();
-        ctx.restore();
       }
 
       function draw() {
-        ctx.clearRect(0, 0, W, H);
-        if (Math.random() < 0.04) spawnHeart();
+        frame++;
+        var t = Date.now() / 8000;
 
-        for (var i = particles.length - 1; i >= 0; i--) {
-          var p = particles[i];
-          p.y -= p.speed;
-          p.x += p.drift;
-          p.alpha -= 0.0015;
-          if (p.alpha <= 0 || p.y < -30) {
-            particles.splice(i, 1);
+        /* Aurora background */
+        var bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0,   'hsl(' + (218 + Math.sin(t) * 14)       + ',75%,3%)');
+        bg.addColorStop(0.5, 'hsl(' + (258 + Math.sin(t * 1.3) * 20) + ',68%,4%)');
+        bg.addColorStop(1,   'hsl(' + (200 + Math.cos(t * 0.7) * 18) + ',72%,3%)');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        /* Aurora glow blobs */
+        var at = Date.now() / 5000;
+        var blobs = [
+          { xFrac: 0.18 + Math.sin(at)       * 0.08, col: '0,212,255',  a: 0.04  },
+          { xFrac: 0.50 + Math.sin(at + 2)   * 0.08, col: '139,92,246', a: 0.035 },
+          { xFrac: 0.80 + Math.cos(at * 0.8) * 0.07, col: '0,180,150',  a: 0.03  }
+        ];
+        blobs.forEach(function (b) {
+          var ax = W * b.xFrac;
+          var ag = ctx.createRadialGradient(ax, H * 0.35, 0, ax, H * 0.35, W * 0.38);
+          ag.addColorStop(0, 'rgba(' + b.col + ',' + b.a + ')');
+          ag.addColorStop(1, 'rgba(' + b.col + ',0)');
+          ctx.fillStyle = ag;
+          ctx.fillRect(0, 0, W, H);
+        });
+
+        /* Stars */
+        stars.forEach(function (s) {
+          s.a += s.spd * s.dir;
+          if (s.a >= 1 || s.a <= 0.08) s.dir = -s.dir;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + s.r0 + ',' + s.g0 + ',' + s.b0 + ',' + s.a + ')';
+          ctx.fill();
+        });
+
+        /* Shooting stars */
+        if (frame % 200 === 0) spawnMeteor();
+        for (var i = meteors.length - 1; i >= 0; i--) {
+          var m = meteors[i];
+          m.life -= 0.014;
+          if (m.life <= 0 || m.x > W + 120 || m.y > H + 120) {
+            meteors.splice(i, 1);
             continue;
           }
-          ctx.save();
-          ctx.fillStyle = p.color + p.alpha + ')';
-          drawHeartShape(ctx, p.x, p.y, p.size);
-          ctx.fill();
-          ctx.restore();
+          var dx = Math.cos(m.ang) * m.len;
+          var dy = Math.sin(m.ang) * m.len;
+          m.x += Math.cos(m.ang) * m.spd;
+          m.y += Math.sin(m.ang) * m.spd;
+          var mg = ctx.createLinearGradient(m.x, m.y, m.x - dx, m.y - dy);
+          mg.addColorStop(0,   'rgba(255,255,255,' + (0.85 * m.life) + ')');
+          mg.addColorStop(0.3, 'rgba(180,240,255,' + (0.4  * m.life) + ')');
+          mg.addColorStop(1,   'rgba(255,255,255,0)');
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - dx, m.y - dy);
+          ctx.strokeStyle = mg;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
         }
+
+        /* Floating light orbs */
+        if (Math.random() < 0.02) spawnOrb();
+        for (var j = orbs.length - 1; j >= 0; j--) {
+          var o = orbs[j];
+          o.y     -= o.spd;
+          o.x     += o.drift;
+          o.alpha -= 0.0007;
+          if (o.alpha <= 0 || o.y < -30) { orbs.splice(j, 1); continue; }
+          var og = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r * 4);
+          og.addColorStop(0, 'rgba(' + o.r0 + ',' + o.g0 + ',' + o.b0 + ',' + o.alpha + ')');
+          og.addColorStop(1, 'rgba(' + o.r0 + ',' + o.g0 + ',' + o.b0 + ',0)');
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r * 4, 0, Math.PI * 2);
+          ctx.fillStyle = og;
+          ctx.fill();
+        }
+
         requestAnimationFrame(draw);
       }
 
-      window.addEventListener('resize', function() { resize(); });
+      window.addEventListener('resize', resize);
       resize();
       draw();
     })();
 
     /* ============================================================
-       启动计时器
+       启动
     ============================================================ */
     updateTimer();
     setInterval(updateTimer, 1000);
